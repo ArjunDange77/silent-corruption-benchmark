@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+title: "Silent Corruption in LLM-Generated Data-Cleaning Code"
+type: software
+authors:
+  - family-names: Dange
+    given-names: Arjun
+version: 0.1.0
+date-released: 2026-12-25
+license: MIT
+repository-code: "https://github.com/ArjunDange77/silent-corruption-benchmark"
+abstract: >-
+  Benchmark and technical-report draft measuring silent corruption in
+  LLM-generated CSV/TSV data-cleaning code, comparing naive parsing,
+  a plain LLM baseline, a contract-prompt arm, a deterministic validator,
+  and reject-on-disagreement / deterministic-fallback ablations on
+  development, real-world-style expansion, and frozen held-out cases.
+  Draft, not peer-reviewed.
+keywords:
+  - llm-generated code
+  - data cleaning
+  - silent corruption
+  - benchmark
+  - software engineering

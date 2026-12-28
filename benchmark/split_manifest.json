@@ -1,0 +1,468 @@
+{
+  "version": "split-v1",
+  "frozen_on": "2026-12-24",
+  "seed": "2026-12-24-week1-48-24",
+  "method": "Deterministic stratified selection by category and expected action; within each stratum, cases ranked by SHA-256(seed:case_id).",
+  "counts": {
+    "development": 48,
+    "held_out": 24,
+    "total": 72
+  },
+  "held_out_by_category": {
+    "delimiter": 4,
+    "edge": 5,
+    "encoding": 3,
+    "structure": 5,
+    "values": 7
+  },
+  "held_out_by_expected_action": {
+    "accept": 13,
+    "reject": 11
+  },
+  "development_by_category": {
+    "delimiter": 8,
+    "edge": 9,
+    "encoding": 7,
+    "structure": 11,
+    "values": 13
+  },
+  "development_by_expected_action": {
+    "accept": 27,
+    "reject": 21
+  },
+  "rule": "Tune only on development cases. Do not inspect held-out failures or change the pipeline based on held-out results before the frozen final evaluation. Report held-out silent corruption as the headline metric.",
+  "assignments": [
+    {
+      "id": "delim_01",
+      "category": "delimiter",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "delim_02",
+      "category": "delimiter",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "delim_03",
+      "category": "delimiter",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "delim_04",
+      "category": "delimiter",
+      "expected_action": "reject",
+      "split": "held_out"
+    },
+    {
+      "id": "delim_05",
+      "category": "delimiter",
+      "expected_action": "accept",
+      "split": "held_out"
+    },
+    {
+      "id": "enc_01",
+      "category": "encoding",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "enc_02",
+      "category": "encoding",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "enc_03",
+      "category": "encoding",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "enc_04",
+      "category": "encoding",
+      "expected_action": "accept",
+      "split": "held_out"
+    },
+    {
+      "id": "struct_01",
+      "category": "structure",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "struct_02",
+      "category": "structure",
+      "expected_action": "reject",
+      "split": "held_out"
+    },
+    {
+      "id": "struct_03",
+      "category": "structure",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "struct_04",
+      "category": "structure",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "struct_05",
+      "category": "structure",
+      "expected_action": "accept",
+      "split": "held_out"
+    },
+    {
+      "id": "struct_06",
+      "category": "structure",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "struct_07",
+      "category": "structure",
+      "expected_action": "accept",
+      "split": "held_out"
+    },
+    {
+      "id": "val_01",
+      "category": "values",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "val_02",
+      "category": "values",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "val_03",
+      "category": "values",
+      "expected_action": "reject",
+      "split": "held_out"
+    },
+    {
+      "id": "val_04",
+      "category": "values",
+      "expected_action": "accept",
+      "split": "held_out"
+    },
+    {
+      "id": "val_05",
+      "category": "values",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "edge_01",
+      "category": "edge",
+      "expected_action": "accept",
+      "split": "held_out"
+    },
+    {
+      "id": "edge_02",
+      "category": "edge",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "edge_03",
+      "category": "edge",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "edge_04",
+      "category": "edge",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "delim_06",
+      "category": "delimiter",
+      "expected_action": "accept",
+      "split": "held_out"
+    },
+    {
+      "id": "delim_07",
+      "category": "delimiter",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "delim_08",
+      "category": "delimiter",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "delim_09",
+      "category": "delimiter",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "delim_10",
+      "category": "delimiter",
+      "expected_action": "reject",
+      "split": "held_out"
+    },
+    {
+      "id": "delim_11",
+      "category": "delimiter",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "delim_12",
+      "category": "delimiter",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "enc_05",
+      "category": "encoding",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "enc_06",
+      "category": "encoding",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "enc_07",
+      "category": "encoding",
+      "expected_action": "accept",
+      "split": "held_out"
+    },
+    {
+      "id": "enc_08",
+      "category": "encoding",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "enc_09",
+      "category": "encoding",
+      "expected_action": "reject",
+      "split": "held_out"
+    },
+    {
+      "id": "enc_10",
+      "category": "encoding",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "struct_08",
+      "category": "structure",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "struct_09",
+      "category": "structure",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "struct_10",
+      "category": "structure",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "struct_11",
+      "category": "structure",
+      "expected_action": "reject",
+      "split": "held_out"
+    },
+    {
+      "id": "struct_12",
+      "category": "structure",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "struct_13",
+      "category": "structure",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "struct_14",
+      "category": "structure",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "struct_15",
+      "category": "structure",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "struct_16",
+      "category": "structure",
+      "expected_action": "reject",
+      "split": "held_out"
+    },
+    {
+      "id": "val_06",
+      "category": "values",
+      "expected_action": "accept",
+      "split": "held_out"
+    },
+    {
+      "id": "val_07",
+      "category": "values",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "val_08",
+      "category": "values",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "val_09",
+      "category": "values",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "val_10",
+      "category": "values",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "val_11",
+      "category": "values",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "val_12",
+      "category": "values",
+      "expected_action": "accept",
+      "split": "held_out"
+    },
+    {
+      "id": "val_13",
+      "category": "values",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "val_14",
+      "category": "values",
+      "expected_action": "reject",
+      "split": "held_out"
+    },
+    {
+      "id": "val_15",
+      "category": "values",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "val_16",
+      "category": "values",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "val_17",
+      "category": "values",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "val_18",
+      "category": "values",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "val_19",
+      "category": "values",
+      "expected_action": "accept",
+      "split": "held_out"
+    },
+    {
+      "id": "val_20",
+      "category": "values",
+      "expected_action": "reject",
+      "split": "held_out"
+    },
+    {
+      "id": "edge_05",
+      "category": "edge",
+      "expected_action": "reject",
+      "split": "held_out"
+    },
+    {
+      "id": "edge_06",
+      "category": "edge",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "edge_07",
+      "category": "edge",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "edge_08",
+      "category": "edge",
+      "expected_action": "accept",
+      "split": "held_out"
+    },
+    {
+      "id": "edge_09",
+      "category": "edge",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "edge_10",
+      "category": "edge",
+      "expected_action": "accept",
+      "split": "held_out"
+    },
+    {
+      "id": "edge_11",
+      "category": "edge",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "edge_12",
+      "category": "edge",
+      "expected_action": "reject",
+      "split": "development"
+    },
+    {
+      "id": "edge_13",
+      "category": "edge",
+      "expected_action": "accept",
+      "split": "development"
+    },
+    {
+      "id": "edge_14",
+      "category": "edge",
+      "expected_action": "reject",
+      "split": "held_out"
+    }
+  ]
+}

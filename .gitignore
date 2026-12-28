@@ -1,0 +1,11 @@
+# Generated benchmark cases (intentionally non-UTF-8; recreate with the
+# generators in benchmark/)
+benchmark/cases/
+benchmark/expansion_cases/
+
+__pycache__/
+*.pyc
+.venv/
+.env
+*.env
+.DS_Store

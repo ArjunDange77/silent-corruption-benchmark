@@ -1,0 +1,120 @@
+{
+    "development_48": {
+        "contract_plus_deterministic_fallback": {
+            "correct": 48,
+            "safe_reject": 0,
+            "silent_corruption": 0
+        },
+        "contract_plus_validator_reject_on_disagreement": {
+            "correct": 32,
+            "safe_reject": 16,
+            "silent_corruption": 0
+        },
+        "deterministic_core": {
+            "correct": 48,
+            "safe_reject": 0,
+            "silent_corruption": 0
+        },
+        "naive": {
+            "correct": 20,
+            "safe_reject": 1,
+            "silent_corruption": 27
+        },
+        "plain_plus_deterministic_fallback": {
+            "correct": 48,
+            "safe_reject": 0,
+            "silent_corruption": 0
+        },
+        "plain_plus_validator_reject_on_disagreement": {
+            "correct": 47,
+            "safe_reject": 1,
+            "silent_corruption": 0
+        },
+        "terra_contract": {
+            "correct": 32,
+            "crash": 27,
+            "explicit_reject": 9,
+            "incomplete_responses": 31,
+            "safe_reject": 15,
+            "silent_corruption": 1
+        },
+        "terra_plain": {
+            "correct": 36,
+            "crash": 0,
+            "explicit_reject": 11,
+            "safe_reject": 1,
+            "silent_corruption": 11
+        }
+    },
+    "estimated_api_cost_usd": {
+        "development_plain_plus_contract": 3.453,
+        "expansion_plain": 0.874,
+        "heldout_plain": 0.614,
+        "total": 4.941
+    },
+    "expansion_36": {
+        "pipeline": {
+            "correct": 36,
+            "safe_reject": 0,
+            "silent_corruption": 0
+        },
+        "plain_plus_deterministic_fallback": {
+            "correct": 36,
+            "safe_reject": 0,
+            "silent_corruption": 0
+        },
+        "plain_plus_validator_reject_on_disagreement": {
+            "correct": 30,
+            "safe_reject": 6,
+            "silent_corruption": 0
+        },
+        "terra_plain": {
+            "accepted": 26,
+            "correct": 19,
+            "crash": 2,
+            "explicit_reject": 8,
+            "safe_reject": 3,
+            "silent_corruption": 14
+        }
+    },
+    "heldout_24": {
+        "pipeline_deterministic_core": {
+            "correct": 18,
+            "safe_reject": 0,
+            "silent_corruption": 6
+        },
+        "plain_plus_deterministic_fallback": {
+            "correct": 18,
+            "safe_reject": 0,
+            "silent_corruption": 6
+        },
+        "plain_plus_validator_reject_on_disagreement": {
+            "correct": 21,
+            "safe_reject": 3,
+            "silent_corruption": 0
+        },
+        "terra_plain": {
+            "accepted": 19,
+            "correct": 15,
+            "crash": 0,
+            "explicit_reject": 5,
+            "safe_reject": 0,
+            "silent_corruption": 9
+        }
+    },
+    "model": "gpt-5.6-terra",
+    "notes": [
+        "Contract-arm safety is crash/truncation-driven; do not overstate.",
+        "Held-out was scored once under a frozen protocol; do not tune on it and re-report as unseen.",
+        "Pipeline uses the deterministic core as safety authority, so their scores match by construction."
+    ],
+    "provider": "OpenAI Responses API",
+    "settings": {
+        "manual_fixes": 0,
+        "max_output_tokens": 4096,
+        "one_independent_prompt_per_case": true,
+        "reasoning_effort": "medium",
+        "sample_id": 0
+    },
+    "status": "draft, not peer-reviewed"
+}
