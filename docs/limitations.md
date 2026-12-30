@@ -2,7 +2,7 @@
 
 Status: technical-report draft. Not peer-reviewed, not a publication claim.
 
-- **Synthetic cases.** All 72 benchmark cases and 36 expansion cases are
+- **Synthetic cases.** All 72 benchmark cases, 36 expansion v1 cases, and 48 expansion v2 cases are
   synthetic. Expected outcomes encode a safety-first cleaning contract
   (exact rows or loud rejection) and have not had independent external
   review; some real users might prefer best-effort cleaning over rejection.
@@ -31,13 +31,16 @@ Status: technical-report draft. Not peer-reviewed, not a publication claim.
 - **Crash counted as rejection for outcome class.** Explicit `ValueError`
   rejects and crashes are reported separately, but both count as rejection
   in correct/safe-reject classification; crash rate must be read alongside.
-- **Not yet measured.** Repair loop with validator feedback, schema-aware
-  generation, generated tests with execution feedback, larger files,
-  ambiguous cleaning intent with ask/reject behaviour, and cost/latency
-  trade-offs beyond the recorded runs.
+- **Repair measured narrowly.** One bounded repair round gated by agreement
+  with the same fallible validator was measured on expansion v2 and made
+  safety worse (silent corruption 4 to 7 of 48). That does not rule out
+  repair with a stronger or independent gate, which needs a fresh unseen
+  set. Expansion v2 failures must not be tuned on and re-reported as unseen.
+- **Not yet measured.** Schema-aware generation, generated tests with
+  execution feedback, larger files, ambiguous cleaning intent with
+  ask/reject behaviour, and cost/latency trade-offs beyond recorded runs.
 
-Future work, in order: expansion v2 as a new unseen test set before further
-validator changes; bounded repair loop then reject-on-disagreement;
-second-model replication and five-sample variance; schema-aware and
-generated-test variants; workshop/preprint only if stronger external
-validity justifies it.
+Future work, in order: repair with a stronger/independent gate on a fresh
+expansion v3 set; second-model replication and five-sample variance;
+schema-aware and generated-test variants; workshop/preprint only if
+stronger external validity justifies it.

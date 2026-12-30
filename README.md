@@ -24,10 +24,14 @@ Outcomes per case:
 Central claim: **generate, validate independently, and reject on
 disagreement.** An LLM candidate checked by an independent deterministic
 validator, with disagreement converted to safe rejection, eliminated silent
-corruption on every set measured, at the cost of some safe rejects.
+corruption on development, expansion v1, and held-out sets, and reduced it
+to 4/48 on the harder expansion v2 set, at the cost of safe rejects.
 Deterministic fallback (trusting the validator's own output on disagreement)
-looked perfect on development/expansion but silently corrupted 6/24 held-out
-cases, so fallback is not the safe default.
+looked perfect on development/expansion v1 but silently corrupted 6/24
+held-out and 23/48 expansion v2 cases, so fallback is not the safe default.
+One bounded repair round gated by validator agreement raised correct
+outcomes on expansion v2 (35 to 38 of 48) but made safety worse (silent
+corruption 4 to 7), because repairs converged to the fallible validator.
 
 ## Benchmark
 
@@ -36,9 +40,13 @@ cases, so fallback is not the safe default.
 - Frozen stratified split: **48 development / 24 held-out**
   (held-out: 13 accept / 11 must-reject), seed and method in
   `benchmark/split_manifest.json`.
-- 36 additional synthetic real-world-style expansion cases (18 accept /
+- 36 additional synthetic real-world-style expansion v1 cases (18 accept /
   18 reject; CRM, finance, HR, ecommerce, logs, health, education, support,
   inventory, banking, exports), separate from the frozen held-out set.
+- 48 harder expansion v2 cases (24 accept / 24 must-reject, combined
+  issues), frozen before scoring and scored once on 28 December 2026.
+  Manifest: `benchmark/expansion_v2_manifest.json`; generator:
+  `benchmark/generate_expansion_v2.py`.
 
 Case files are **generated, not committed**: several cases are intentionally
 non-UTF-8 (invalid bytes, UTF-16, NUL, Latin-1), so generators recreate them
@@ -49,8 +57,9 @@ directories are gitignored.
 
 Model: GPT-5.6 Terra (`gpt-5.6-terra`), OpenAI Responses API, medium
 reasoning, 4,096 max output tokens, one independent prompt per case,
-sample 0, zero manual fixes. Estimated total API cost: $4.94
-(development plain+contract $3.45, expansion plain $0.87, held-out plain $0.61).
+sample 0, zero manual fixes. Estimated total API cost: about $6.06
+(development plain+contract $3.45, expansion v1 plain $0.87, held-out plain
+$0.61, expansion v2 plain+repair $1.12).
 
 ### Development, 48 cases
 
@@ -87,6 +96,25 @@ overstated. Full ablations: `results/development-ablations.md`.
 | Plain + deterministic fallback | 18 | 0 | 6 |
 | Pipeline / deterministic core | 18 | 0 | 6 |
 
+### Expansion v2, 48 cases (frozen, scored once, 28 December 2026)
+
+| Approach | Correct | Safe reject | Silent corruption |
+|---|---:|---:|---:|
+| Naive stdlib | 20 | 0 | 28 |
+| Terra plain | 24 | 2 | 22 |
+| Plain + validator reject-on-disagreement | 35 | 9 | 4 |
+| Plain + 1 repair + validator | 38 | 3 | 7 |
+| Plain + deterministic fallback | 25 | 0 | 23 |
+| Deterministic core alone | 38 | 3 | 7 |
+
+Repair is the honest negative result: all 9 triggered repairs converged
+to exact validator agreement, inheriting validator errors. Paired, 6 cases
+moved safe-reject to correct and 3 moved correct to silent corruption.
+Validator-only silent corruption was 4, not 0: on 4 cases the LLM and
+validator agreed on wrong rows, so agreement alone does not protect.
+Full detail: `docs/expansion-v2-results.md`. These failures must not be
+tuned on and re-reported as unseen; a new repair variant needs a fresh set.
+
 ## Held-out discipline
 
 Development cases were used for inspection and tuning; held-out cases stayed
@@ -104,6 +132,7 @@ Requires Python 3.10+ and pandas (see `requirements.txt`). From repo root:
 pip install -r requirements.txt
 python3 benchmark/generate_cases.py
 python3 benchmark/generate_expansion_cases.py
+python3 benchmark/generate_expansion_v2.py
 python3 -m unittest discover -s tests -v
 python3 src/evaluate.py --split development --approach naive
 python3 src/evaluate.py --split development --approach pandas_heuristic
@@ -162,9 +191,12 @@ generalisation evidence.
   held-out (6/24 silent corruption alone).
 - Small held-out set (24 cases). Prompt preview truncation and hex-head
   clues are part of the measured protocol.
-- No repair loop, schema-aware variant, or generated-tests variant measured yet.
+- Repair was measured only as one bounded round gated by agreement with
+  the same fallible validator (expansion v2); it does not rule out repair
+  with a stronger or independent gate. No schema-aware or generated-tests
+  variant measured yet.
 
-See `docs/limitations.md` and the technical report draft in
+See `docs/limitations.md` and technical report v2 in
 `docs/technical-report.md`.
 
 ## Licence and citation

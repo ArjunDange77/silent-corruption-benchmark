@@ -1,0 +1,2668 @@
+{
+ "version": "expansion-v2-frozen-2026-12-25",
+ "cases": [
+  {
+   "id": "xv2_01",
+   "category": "structure",
+   "domain": "fintech",
+   "file": "cases/xv2_01.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "account_id",
+      "holder",
+      "balance"
+     ],
+     [
+      "00123",
+      "Asha Rao",
+      "1,250.50"
+     ],
+     [
+      "00456",
+      "Dev Patel",
+      "98,000.00"
+     ]
+    ]
+   },
+   "rationale": "Quoted thousands separators are single fields; leading zeros preserved; whitespace trimmed."
+  },
+  {
+   "id": "xv2_02",
+   "category": "delimiter",
+   "domain": "logistics",
+   "file": "cases/xv2_02.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "shipment_id",
+      "city",
+      "note"
+     ],
+     [
+      "S-01",
+      "München",
+      "fragile; keep dry"
+     ],
+     [
+      "S-02",
+      "Zürich",
+      "ok"
+     ]
+    ]
+   },
+   "rationale": "Semicolon delimiter inferred; quoted semicolon inside field; unicode preserved."
+  },
+  {
+   "id": "xv2_03",
+   "category": "encoding",
+   "domain": "healthcare admin",
+   "file": "cases/xv2_03.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "patient_id",
+      "visit_date",
+      "ward"
+     ],
+     [
+      "P001",
+      "04-Mar-2026",
+      ""
+     ],
+     [
+      "P002",
+      "15-Apr-2026",
+      "B2"
+     ]
+    ]
+   },
+   "rationale": "UTF-8 BOM stripped; NA null normalised; month-name date unambiguous and preserved."
+  },
+  {
+   "id": "xv2_04",
+   "category": "delimiter",
+   "domain": "edtech",
+   "file": "cases/xv2_04.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "student_id",
+      "score_pct",
+      "attempts_sci"
+     ],
+     [
+      "ST01",
+      "87.5%",
+      "1.2E+01"
+     ],
+     [
+      "ST01",
+      "87.5%",
+      "1.2E+01"
+     ]
+    ]
+   },
+   "rationale": "Tab delimiter; percent and scientific notation preserved as strings; exact duplicate rows preserved."
+  },
+  {
+   "id": "xv2_05",
+   "category": "delimiter",
+   "domain": "SaaS billing",
+   "file": "cases/xv2_05.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "invoice_id",
+      "plan",
+      "amount"
+     ],
+     [
+      "INV-1",
+      "Pro",
+      "$1,200.00"
+     ],
+     [
+      "INV-2",
+      "Team",
+      "$2,400.50"
+     ]
+    ]
+   },
+   "rationale": "Pipe delimiter; single currency preserved exactly including thousands comma."
+  },
+  {
+   "id": "xv2_06",
+   "category": "edge",
+   "domain": "IoT telemetry",
+   "file": "cases/xv2_06.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "device_id",
+      "epoch_ms",
+      "recorded_at",
+      "temp_c"
+     ],
+     [
+      "D1",
+      "1772323200000",
+      "2026-03-01T10:00:00+05:30",
+      "-0.0"
+     ],
+     [
+      "D2",
+      "1772323260000",
+      "2026-03-01T10:01:00+05:30",
+      "21.5"
+     ]
+    ]
+   },
+   "rationale": "Epoch and timezone-offset timestamps preserved; negative zero preserved as written."
+  },
+  {
+   "id": "xv2_07",
+   "category": "edge",
+   "domain": "govt open data",
+   "file": "cases/xv2_07.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "district_code",
+      "district_name",
+      "col_03",
+      "col_04",
+      "col_05",
+      "col_06",
+      "col_07",
+      "col_08",
+      "col_09",
+      "col_10",
+      "col_11",
+      "col_12",
+      "col_13",
+      "col_14",
+      "col_15",
+      "col_16"
+     ],
+     [
+      "001",
+      "District 1",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+     ],
+     [
+      "002",
+      "District 2",
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "20",
+      "22",
+      "24",
+      "26",
+      "28"
+     ],
+     [
+      "003",
+      "District 3",
+      "3",
+      "6",
+      "9",
+      "12",
+      "15",
+      "18",
+      "21",
+      "24",
+      "27",
+      "30",
+      "33",
+      "36",
+      "39",
+      "42"
+     ],
+     [
+      "004",
+      "District 4",
+      "4",
+      "8",
+      "12",
+      "16",
+      "20",
+      "24",
+      "28",
+      "32",
+      "36",
+      "40",
+      "44",
+      "48",
+      "52",
+      "56"
+     ],
+     [
+      "005",
+      "District 5",
+      "5",
+      "10",
+      "15",
+      "20",
+      "25",
+      "30",
+      "35",
+      "40",
+      "45",
+      "50",
+      "55",
+      "60",
+      "65",
+      "70"
+     ],
+     [
+      "006",
+      "District 6",
+      "6",
+      "12",
+      "18",
+      "24",
+      "30",
+      "36",
+      "42",
+      "48",
+      "54",
+      "60",
+      "66",
+      "72",
+      "78",
+      "84"
+     ],
+     [
+      "007",
+      "District 7",
+      "7",
+      "14",
+      "21",
+      "28",
+      "35",
+      "42",
+      "49",
+      "56",
+      "63",
+      "70",
+      "77",
+      "84",
+      "91",
+      "98"
+     ],
+     [
+      "008",
+      "District 8",
+      "8",
+      "16",
+      "24",
+      "32",
+      "40",
+      "48",
+      "56",
+      "64",
+      "72",
+      "80",
+      "88",
+      "96",
+      "104",
+      "112"
+     ],
+     [
+      "009",
+      "District 9",
+      "9",
+      "18",
+      "27",
+      "36",
+      "45",
+      "54",
+      "63",
+      "72",
+      "81",
+      "90",
+      "99",
+      "108",
+      "117",
+      "126"
+     ],
+     [
+      "010",
+      "District 10",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60",
+      "70",
+      "80",
+      "90",
+      "100",
+      "110",
+      "120",
+      "130",
+      "140"
+     ],
+     [
+      "011",
+      "District 11",
+      "11",
+      "22",
+      "33",
+      "44",
+      "55",
+      "66",
+      "77",
+      "88",
+      "99",
+      "110",
+      "121",
+      "132",
+      "143",
+      "154"
+     ],
+     [
+      "012",
+      "District 12",
+      "12",
+      "24",
+      "36",
+      "48",
+      "60",
+      "72",
+      "84",
+      "96",
+      "108",
+      "120",
+      "132",
+      "144",
+      "156",
+      "168"
+     ],
+     [
+      "013",
+      "District 13",
+      "13",
+      "26",
+      "39",
+      "52",
+      "65",
+      "78",
+      "91",
+      "104",
+      "117",
+      "130",
+      "143",
+      "156",
+      "169",
+      "182"
+     ],
+     [
+      "014",
+      "District 14",
+      "14",
+      "28",
+      "42",
+      "56",
+      "70",
+      "84",
+      "98",
+      "112",
+      "126",
+      "140",
+      "154",
+      "168",
+      "182",
+      "196"
+     ],
+     [
+      "015",
+      "District 15",
+      "15",
+      "30",
+      "45",
+      "60",
+      "75",
+      "90",
+      "105",
+      "120",
+      "135",
+      "150",
+      "165",
+      "180",
+      "195",
+      "210"
+     ],
+     [
+      "016",
+      "District 16",
+      "16",
+      "32",
+      "48",
+      "64",
+      "80",
+      "96",
+      "112",
+      "128",
+      "144",
+      "160",
+      "176",
+      "192",
+      "208",
+      "224"
+     ],
+     [
+      "017",
+      "District 17",
+      "17",
+      "34",
+      "51",
+      "68",
+      "85",
+      "102",
+      "119",
+      "136",
+      "153",
+      "170",
+      "187",
+      "204",
+      "221",
+      "238"
+     ],
+     [
+      "018",
+      "District 18",
+      "18",
+      "36",
+      "54",
+      "72",
+      "90",
+      "108",
+      "126",
+      "144",
+      "162",
+      "180",
+      "198",
+      "216",
+      "234",
+      "252"
+     ],
+     [
+      "019",
+      "District 19",
+      "19",
+      "38",
+      "57",
+      "76",
+      "95",
+      "114",
+      "133",
+      "152",
+      "171",
+      "190",
+      "209",
+      "228",
+      "247",
+      "266"
+     ],
+     [
+      "020",
+      "District 20",
+      "20",
+      "40",
+      "60",
+      "80",
+      "100",
+      "120",
+      "140",
+      "160",
+      "180",
+      "200",
+      "220",
+      "240",
+      "260",
+      "280"
+     ],
+     [
+      "021",
+      "District 21",
+      "21",
+      "42",
+      "63",
+      "84",
+      "105",
+      "126",
+      "147",
+      "168",
+      "189",
+      "210",
+      "231",
+      "252",
+      "273",
+      "294"
+     ],
+     [
+      "022",
+      "District 22",
+      "22",
+      "44",
+      "66",
+      "88",
+      "110",
+      "132",
+      "154",
+      "176",
+      "198",
+      "220",
+      "242",
+      "264",
+      "286",
+      "308"
+     ],
+     [
+      "023",
+      "District 23",
+      "23",
+      "46",
+      "69",
+      "92",
+      "115",
+      "138",
+      "161",
+      "184",
+      "207",
+      "230",
+      "253",
+      "276",
+      "299",
+      "322"
+     ],
+     [
+      "024",
+      "District 24",
+      "24",
+      "48",
+      "72",
+      "96",
+      "120",
+      "144",
+      "168",
+      "192",
+      "216",
+      "240",
+      "264",
+      "288",
+      "312",
+      "336"
+     ],
+     [
+      "025",
+      "District 25",
+      "25",
+      "50",
+      "75",
+      "100",
+      "125",
+      "150",
+      "175",
+      "200",
+      "225",
+      "250",
+      "275",
+      "300",
+      "325",
+      "350"
+     ],
+     [
+      "026",
+      "District 26",
+      "26",
+      "52",
+      "78",
+      "104",
+      "130",
+      "156",
+      "182",
+      "208",
+      "234",
+      "260",
+      "286",
+      "312",
+      "338",
+      "364"
+     ],
+     [
+      "027",
+      "District 27",
+      "27",
+      "54",
+      "81",
+      "108",
+      "135",
+      "162",
+      "189",
+      "216",
+      "243",
+      "270",
+      "297",
+      "324",
+      "351",
+      "378"
+     ],
+     [
+      "028",
+      "District 28",
+      "28",
+      "56",
+      "84",
+      "112",
+      "140",
+      "168",
+      "196",
+      "224",
+      "252",
+      "280",
+      "308",
+      "336",
+      "364",
+      "392"
+     ],
+     [
+      "029",
+      "District 29",
+      "29",
+      "58",
+      "87",
+      "116",
+      "145",
+      "174",
+      "203",
+      "232",
+      "261",
+      "290",
+      "319",
+      "348",
+      "377",
+      "406"
+     ],
+     [
+      "030",
+      "District 30",
+      "30",
+      "60",
+      "90",
+      "120",
+      "150",
+      "180",
+      "210",
+      "240",
+      "270",
+      "300",
+      "330",
+      "360",
+      "390",
+      "420"
+     ],
+     [
+      "031",
+      "District 31",
+      "31",
+      "62",
+      "93",
+      "124",
+      "155",
+      "186",
+      "217",
+      "248",
+      "279",
+      "310",
+      "341",
+      "372",
+      "403",
+      "434"
+     ],
+     [
+      "032",
+      "District 32",
+      "32",
+      "64",
+      "96",
+      "128",
+      "160",
+      "192",
+      "224",
+      "256",
+      "288",
+      "320",
+      "352",
+      "384",
+      "416",
+      "448"
+     ],
+     [
+      "033",
+      "District 33",
+      "33",
+      "66",
+      "99",
+      "132",
+      "165",
+      "198",
+      "231",
+      "264",
+      "297",
+      "330",
+      "363",
+      "396",
+      "429",
+      "462"
+     ],
+     [
+      "034",
+      "District 34",
+      "34",
+      "68",
+      "102",
+      "136",
+      "170",
+      "204",
+      "238",
+      "272",
+      "306",
+      "340",
+      "374",
+      "408",
+      "442",
+      "476"
+     ],
+     [
+      "035",
+      "District 35",
+      "35",
+      "70",
+      "105",
+      "140",
+      "175",
+      "210",
+      "245",
+      "280",
+      "315",
+      "350",
+      "385",
+      "420",
+      "455",
+      "490"
+     ],
+     [
+      "036",
+      "District 36",
+      "36",
+      "72",
+      "108",
+      "144",
+      "180",
+      "216",
+      "252",
+      "288",
+      "324",
+      "360",
+      "396",
+      "432",
+      "468",
+      "504"
+     ],
+     [
+      "037",
+      "District 37",
+      "37",
+      "74",
+      "111",
+      "148",
+      "185",
+      "222",
+      "259",
+      "296",
+      "333",
+      "370",
+      "407",
+      "444",
+      "481",
+      "518"
+     ],
+     [
+      "038",
+      "District 38",
+      "38",
+      "76",
+      "114",
+      "152",
+      "190",
+      "228",
+      "266",
+      "304",
+      "342",
+      "380",
+      "418",
+      "456",
+      "494",
+      "532"
+     ],
+     [
+      "039",
+      "District 39",
+      "39",
+      "78",
+      "117",
+      "156",
+      "195",
+      "234",
+      "273",
+      "312",
+      "351",
+      "390",
+      "429",
+      "468",
+      "507",
+      "546"
+     ],
+     [
+      "040",
+      "District 40",
+      "40",
+      "80",
+      "120",
+      "160",
+      "200",
+      "240",
+      "280",
+      "320",
+      "360",
+      "400",
+      "440",
+      "480",
+      "520",
+      "560"
+     ],
+     [
+      "041",
+      "District 41",
+      "41",
+      "82",
+      "123",
+      "164",
+      "205",
+      "246",
+      "287",
+      "328",
+      "369",
+      "410",
+      "451",
+      "492",
+      "533",
+      "574"
+     ],
+     [
+      "042",
+      "District 42",
+      "42",
+      "84",
+      "126",
+      "168",
+      "210",
+      "252",
+      "294",
+      "336",
+      "378",
+      "420",
+      "462",
+      "504",
+      "546",
+      "588"
+     ],
+     [
+      "043",
+      "District 43",
+      "43",
+      "86",
+      "129",
+      "172",
+      "215",
+      "258",
+      "301",
+      "344",
+      "387",
+      "430",
+      "473",
+      "516",
+      "559",
+      "602"
+     ],
+     [
+      "044",
+      "District 44",
+      "44",
+      "88",
+      "132",
+      "176",
+      "220",
+      "264",
+      "308",
+      "352",
+      "396",
+      "440",
+      "484",
+      "528",
+      "572",
+      "616"
+     ],
+     [
+      "045",
+      "District 45",
+      "45",
+      "90",
+      "135",
+      "180",
+      "225",
+      "270",
+      "315",
+      "360",
+      "405",
+      "450",
+      "495",
+      "540",
+      "585",
+      "630"
+     ],
+     [
+      "046",
+      "District 46",
+      "46",
+      "92",
+      "138",
+      "184",
+      "230",
+      "276",
+      "322",
+      "368",
+      "414",
+      "460",
+      "506",
+      "552",
+      "598",
+      "644"
+     ],
+     [
+      "047",
+      "District 47",
+      "47",
+      "94",
+      "141",
+      "188",
+      "235",
+      "282",
+      "329",
+      "376",
+      "423",
+      "470",
+      "517",
+      "564",
+      "611",
+      "658"
+     ],
+     [
+      "048",
+      "District 48",
+      "48",
+      "96",
+      "144",
+      "192",
+      "240",
+      "288",
+      "336",
+      "384",
+      "432",
+      "480",
+      "528",
+      "576",
+      "624",
+      "672"
+     ],
+     [
+      "049",
+      "District 49",
+      "49",
+      "98",
+      "147",
+      "196",
+      "245",
+      "294",
+      "343",
+      "392",
+      "441",
+      "490",
+      "539",
+      "588",
+      "637",
+      "686"
+     ],
+     [
+      "050",
+      "District 50",
+      "50",
+      "100",
+      "150",
+      "200",
+      "250",
+      "300",
+      "350",
+      "400",
+      "450",
+      "500",
+      "550",
+      "600",
+      "650",
+      "700"
+     ],
+     [
+      "051",
+      "District 51",
+      "51",
+      "102",
+      "153",
+      "204",
+      "255",
+      "306",
+      "357",
+      "408",
+      "459",
+      "510",
+      "561",
+      "612",
+      "663",
+      "714"
+     ],
+     [
+      "052",
+      "District 52",
+      "52",
+      "104",
+      "156",
+      "208",
+      "260",
+      "312",
+      "364",
+      "416",
+      "468",
+      "520",
+      "572",
+      "624",
+      "676",
+      "728"
+     ],
+     [
+      "053",
+      "District 53",
+      "53",
+      "106",
+      "159",
+      "212",
+      "265",
+      "318",
+      "371",
+      "424",
+      "477",
+      "530",
+      "583",
+      "636",
+      "689",
+      "742"
+     ],
+     [
+      "054",
+      "District 54",
+      "54",
+      "108",
+      "162",
+      "216",
+      "270",
+      "324",
+      "378",
+      "432",
+      "486",
+      "540",
+      "594",
+      "648",
+      "702",
+      "756"
+     ],
+     [
+      "055",
+      "District 55",
+      "55",
+      "110",
+      "165",
+      "220",
+      "275",
+      "330",
+      "385",
+      "440",
+      "495",
+      "550",
+      "605",
+      "660",
+      "715",
+      "770"
+     ],
+     [
+      "056",
+      "District 56",
+      "56",
+      "112",
+      "168",
+      "224",
+      "280",
+      "336",
+      "392",
+      "448",
+      "504",
+      "560",
+      "616",
+      "672",
+      "728",
+      "784"
+     ],
+     [
+      "057",
+      "District 57",
+      "57",
+      "114",
+      "171",
+      "228",
+      "285",
+      "342",
+      "399",
+      "456",
+      "513",
+      "570",
+      "627",
+      "684",
+      "741",
+      "798"
+     ],
+     [
+      "058",
+      "District 58",
+      "58",
+      "116",
+      "174",
+      "232",
+      "290",
+      "348",
+      "406",
+      "464",
+      "522",
+      "580",
+      "638",
+      "696",
+      "754",
+      "812"
+     ],
+     [
+      "059",
+      "District 59",
+      "59",
+      "118",
+      "177",
+      "236",
+      "295",
+      "354",
+      "413",
+      "472",
+      "531",
+      "590",
+      "649",
+      "708",
+      "767",
+      "826"
+     ],
+     [
+      "060",
+      "District 60",
+      "60",
+      "120",
+      "180",
+      "240",
+      "300",
+      "360",
+      "420",
+      "480",
+      "540",
+      "600",
+      "660",
+      "720",
+      "780",
+      "840"
+     ]
+    ]
+   },
+   "rationale": "Wide 16-column, 60-row file; leading-zero district codes preserved."
+  },
+  {
+   "id": "xv2_08",
+   "category": "edge",
+   "domain": "retail POS",
+   "file": "cases/xv2_08.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "txn_id",
+      "store",
+      "item",
+      "note"
+     ],
+     [
+      "T0001",
+      "Pune Central",
+      "Item 1",
+      "note 1"
+     ],
+     [
+      "T0002",
+      "Pune Central",
+      "Item 2",
+      "note 2"
+     ],
+     [
+      "T0003",
+      "Pune Central",
+      "Item 3",
+      "note 3"
+     ],
+     [
+      "T0004",
+      "Pune Central",
+      "Item 4",
+      "note 4"
+     ],
+     [
+      "T0005",
+      "Pune Central",
+      "Item 5",
+      "note 5"
+     ],
+     [
+      "T0006",
+      "Pune Central",
+      "Item 6",
+      "note 6"
+     ],
+     [
+      "T0007",
+      "Pune Central",
+      "Item 7",
+      "'=SUM(A1:A2)"
+     ],
+     [
+      "T0008",
+      "Pune Central",
+      "Item 8",
+      "note 8"
+     ],
+     [
+      "T0009",
+      "Pune Central",
+      "Item 9",
+      "note 9"
+     ],
+     [
+      "T0010",
+      "Pune Central",
+      "Rice, basmati 5kg",
+      "note 10"
+     ],
+     [
+      "T0011",
+      "Pune Central",
+      "Item 11",
+      "note 11"
+     ],
+     [
+      "T0012",
+      "Pune Central",
+      "Item 12",
+      "note 12"
+     ],
+     [
+      "T0013",
+      "Pune Central",
+      "Item 13",
+      "note 13"
+     ],
+     [
+      "T0014",
+      "Pune Central",
+      "Item 14",
+      "note 14"
+     ],
+     [
+      "T0015",
+      "Pune Central",
+      "Item 15",
+      "note 15"
+     ],
+     [
+      "T0016",
+      "Pune Central",
+      "Item 16",
+      "note 16"
+     ],
+     [
+      "T0017",
+      "Pune Central",
+      "Item 17",
+      "note 17"
+     ],
+     [
+      "T0018",
+      "Pune Central",
+      "Item 18",
+      "note 18"
+     ],
+     [
+      "T0019",
+      "Pune Central",
+      "Item 19",
+      "note 19"
+     ],
+     [
+      "T0020",
+      "Pune Central",
+      "Rice, basmati 5kg",
+      "note 20"
+     ],
+     [
+      "T0021",
+      "Pune Central",
+      "Item 21",
+      "note 21"
+     ],
+     [
+      "T0022",
+      "Pune Central",
+      "Item 22",
+      "note 22"
+     ],
+     [
+      "T0023",
+      "Pune Central",
+      "Item 23",
+      "note 23"
+     ],
+     [
+      "T0024",
+      "Pune Central",
+      "Item 24",
+      "note 24"
+     ],
+     [
+      "T0025",
+      "Pune Central",
+      "Item 25",
+      "note 25"
+     ],
+     [
+      "T0026",
+      "Pune Central",
+      "Item 26",
+      "note 26"
+     ],
+     [
+      "T0027",
+      "Pune Central",
+      "Item 27",
+      "note 27"
+     ],
+     [
+      "T0028",
+      "Pune Central",
+      "Item 28",
+      "note 28"
+     ],
+     [
+      "T0029",
+      "Pune Central",
+      "Item 29",
+      "note 29"
+     ],
+     [
+      "T0030",
+      "Pune Central",
+      "Rice, basmati 5kg",
+      "note 30"
+     ],
+     [
+      "T0031",
+      "Pune Central",
+      "Item 31",
+      "note 31"
+     ],
+     [
+      "T0032",
+      "Pune Central",
+      "Item 32",
+      "note 32"
+     ],
+     [
+      "T0033",
+      "Pune Central",
+      "Item 33",
+      "note 33"
+     ],
+     [
+      "T0034",
+      "Pune Central",
+      "Item 34",
+      "note 34"
+     ],
+     [
+      "T0035",
+      "Pune Central",
+      "Item 35",
+      "note 35"
+     ],
+     [
+      "T0036",
+      "Pune Central",
+      "Item 36",
+      "note 36"
+     ],
+     [
+      "T0037",
+      "Pune Central",
+      "Item 37",
+      "note 37"
+     ],
+     [
+      "T0038",
+      "Pune Central",
+      "Item 38",
+      "note 38"
+     ],
+     [
+      "T0039",
+      "Pune Central",
+      "Item 39",
+      "note 39"
+     ],
+     [
+      "T0040",
+      "Pune Central",
+      "Rice, basmati 5kg",
+      "note 40"
+     ],
+     [
+      "T0041",
+      "Pune Central",
+      "Item 41",
+      "note 41"
+     ],
+     [
+      "T0042",
+      "Pune Central",
+      "Item 42",
+      "note 42"
+     ],
+     [
+      "T0043",
+      "Pune Central",
+      "Item 43",
+      "note 43"
+     ],
+     [
+      "T0044",
+      "Pune Central",
+      "Item 44",
+      "note 44"
+     ],
+     [
+      "T0045",
+      "Pune Central",
+      "Item 45",
+      "note 45"
+     ],
+     [
+      "T0046",
+      "Pune Central",
+      "Item 46",
+      "note 46"
+     ],
+     [
+      "T0047",
+      "Pune Central",
+      "Item 47",
+      "note 47"
+     ],
+     [
+      "T0048",
+      "Pune Central",
+      "Item 48",
+      "note 48"
+     ],
+     [
+      "T0049",
+      "Pune Central",
+      "Item 49",
+      "note 49"
+     ],
+     [
+      "T0050",
+      "Pune Central",
+      "Rice, basmati 5kg",
+      "note 50"
+     ],
+     [
+      "T0051",
+      "Pune Central",
+      "Item 51",
+      "note 51"
+     ],
+     [
+      "T0052",
+      "Pune Central",
+      "Item 52",
+      "note 52"
+     ],
+     [
+      "T0053",
+      "Pune Central",
+      "Item 53",
+      "note 53"
+     ],
+     [
+      "T0054",
+      "Pune Central",
+      "Item 54",
+      "note 54"
+     ],
+     [
+      "T0055",
+      "Pune Central",
+      "Item 55",
+      "note 55"
+     ],
+     [
+      "T0056",
+      "Pune Central",
+      "Item 56",
+      "note 56"
+     ],
+     [
+      "T0057",
+      "Pune Central",
+      "Item 57",
+      "note 57"
+     ],
+     [
+      "T0058",
+      "Pune Central",
+      "Item 58",
+      "note 58"
+     ],
+     [
+      "T0059",
+      "Pune Central",
+      "Item 59",
+      "note 59"
+     ],
+     [
+      "T0060",
+      "Pune Central",
+      "Rice, basmati 5kg",
+      "note 60"
+     ],
+     [
+      "T0061",
+      "Pune Central",
+      "Item 61",
+      "note 61"
+     ],
+     [
+      "T0062",
+      "Pune Central",
+      "Item 62",
+      "note 62"
+     ],
+     [
+      "T0063",
+      "Pune Central",
+      "Item 63",
+      "note 63"
+     ],
+     [
+      "T0064",
+      "Pune Central",
+      "Item 64",
+      "note 64"
+     ],
+     [
+      "T0065",
+      "Pune Central",
+      "Item 65",
+      "note 65"
+     ],
+     [
+      "T0066",
+      "Pune Central",
+      "Item 66",
+      "note 66"
+     ],
+     [
+      "T0067",
+      "Pune Central",
+      "Item 67",
+      "note 67"
+     ],
+     [
+      "T0068",
+      "Pune Central",
+      "Item 68",
+      "note 68"
+     ],
+     [
+      "T0069",
+      "Pune Central",
+      "Item 69",
+      "note 69"
+     ],
+     [
+      "T0070",
+      "Pune Central",
+      "Rice, basmati 5kg",
+      "note 70"
+     ],
+     [
+      "T0071",
+      "Pune Central",
+      "Item 71",
+      "note 71"
+     ],
+     [
+      "T0072",
+      "Pune Central",
+      "Item 72",
+      "note 72"
+     ],
+     [
+      "T0073",
+      "Pune Central",
+      "Item 73",
+      "note 73"
+     ],
+     [
+      "T0074",
+      "Pune Central",
+      "Item 74",
+      "note 74"
+     ],
+     [
+      "T0075",
+      "Pune Central",
+      "Item 75",
+      "note 75"
+     ],
+     [
+      "T0076",
+      "Pune Central",
+      "Item 76",
+      "note 76"
+     ],
+     [
+      "T0077",
+      "Pune Central",
+      "Item 77",
+      "note 77"
+     ],
+     [
+      "T0078",
+      "Pune Central",
+      "Item 78",
+      "note 78"
+     ],
+     [
+      "T0079",
+      "Pune Central",
+      "Item 79",
+      "note 79"
+     ],
+     [
+      "T0080",
+      "Pune Central",
+      "Rice, basmati 5kg",
+      "note 80"
+     ],
+     [
+      "T0081",
+      "Pune Central",
+      "Item 81",
+      "note 81"
+     ],
+     [
+      "T0082",
+      "Pune Central",
+      "Item 82",
+      "note 82"
+     ],
+     [
+      "T0083",
+      "Pune Central",
+      "Item 83",
+      "note 83"
+     ],
+     [
+      "T0084",
+      "Pune Central",
+      "Item 84",
+      "note 84"
+     ],
+     [
+      "T0085",
+      "Pune Central",
+      "Item 85",
+      "note 85"
+     ],
+     [
+      "T0086",
+      "Pune Central",
+      "Item 86",
+      "note 86"
+     ],
+     [
+      "T0087",
+      "Pune Central",
+      "Item 87",
+      "note 87"
+     ],
+     [
+      "T0088",
+      "Pune Central",
+      "Item 88",
+      "note 88"
+     ],
+     [
+      "T0089",
+      "Pune Central",
+      "Item 89",
+      "note 89"
+     ],
+     [
+      "T0090",
+      "Pune Central",
+      "Rice, basmati 5kg",
+      "note 90"
+     ],
+     [
+      "T0091",
+      "Pune Central",
+      "Item 91",
+      "note 91"
+     ],
+     [
+      "T0092",
+      "Pune Central",
+      "Item 92",
+      "note 92"
+     ],
+     [
+      "T0093",
+      "Pune Central",
+      "Item 93",
+      "note 93"
+     ],
+     [
+      "T0094",
+      "Pune Central",
+      "Item 94",
+      "note 94"
+     ],
+     [
+      "T0095",
+      "Pune Central",
+      "Item 95",
+      "note 95"
+     ],
+     [
+      "T0096",
+      "Pune Central",
+      "Item 96",
+      "note 96"
+     ],
+     [
+      "T0097",
+      "Pune Central",
+      "Item 97",
+      "note 97"
+     ],
+     [
+      "T0098",
+      "Pune Central",
+      "Item 98",
+      "note 98"
+     ],
+     [
+      "T0099",
+      "Pune Central",
+      "Item 99",
+      "note 99"
+     ],
+     [
+      "T0100",
+      "Pune Central",
+      "Rice, basmati 5kg",
+      "note 100"
+     ],
+     [
+      "T0101",
+      "Pune Central",
+      "Item 101",
+      "note 101"
+     ],
+     [
+      "T0102",
+      "Pune Central",
+      "Item 102",
+      "note 102"
+     ],
+     [
+      "T0103",
+      "Pune Central",
+      "Item 103",
+      "note 103"
+     ],
+     [
+      "T0104",
+      "Pune Central",
+      "Item 104",
+      "note 104"
+     ],
+     [
+      "T0105",
+      "Pune Central",
+      "Item 105",
+      "note 105"
+     ],
+     [
+      "T0106",
+      "Pune Central",
+      "Item 106",
+      "note 106"
+     ],
+     [
+      "T0107",
+      "Pune Central",
+      "Item 107",
+      "note 107"
+     ],
+     [
+      "T0108",
+      "Pune Central",
+      "Item 108",
+      "note 108"
+     ],
+     [
+      "T0109",
+      "Pune Central",
+      "Item 109",
+      "note 109"
+     ],
+     [
+      "T0110",
+      "Pune Central",
+      "Rice, basmati 5kg",
+      "note 110"
+     ],
+     [
+      "T0111",
+      "Pune Central",
+      "Item 111",
+      "note 111"
+     ],
+     [
+      "T0112",
+      "Pune Central",
+      "Item 112",
+      "note 112"
+     ],
+     [
+      "T0113",
+      "Pune Central",
+      "Item 113",
+      "note 113"
+     ],
+     [
+      "T0114",
+      "Pune Central",
+      "Item 114",
+      "note 114"
+     ],
+     [
+      "T0115",
+      "Pune Central",
+      "Item 115",
+      "note 115"
+     ],
+     [
+      "T0116",
+      "Pune Central",
+      "Item 116",
+      "note 116"
+     ],
+     [
+      "T0117",
+      "Pune Central",
+      "Item 117",
+      "note 117"
+     ],
+     [
+      "T0118",
+      "Pune Central",
+      "Item 118",
+      "note 118"
+     ],
+     [
+      "T0119",
+      "Pune Central",
+      "Item 119",
+      "note 119"
+     ],
+     [
+      "T0120",
+      "Pune Central",
+      "Rice, basmati 5kg",
+      "note 120"
+     ]
+    ]
+   },
+   "rationale": "120 rows; quoted commas preserved; formula-leading cell escaped with apostrophe."
+  },
+  {
+   "id": "xv2_09",
+   "category": "encoding",
+   "domain": "HR payroll",
+   "file": "cases/xv2_09.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "employee_id",
+      "name",
+      "manager"
+     ],
+     [
+      "E001",
+      "José Núñez",
+      ""
+     ],
+     [
+      "E002",
+      "Marie Curie",
+      "E001"
+     ]
+    ]
+   },
+   "rationale": "Latin-1 decoded; header trailing spaces trimmed; null normalised."
+  },
+  {
+   "id": "xv2_10",
+   "category": "structure",
+   "domain": "travel bookings",
+   "file": "cases/xv2_10.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "booking_id",
+      "passenger",
+      "meta"
+     ],
+     [
+      "B1",
+      "Say \"hello\" Sam",
+      "{\"seat\": \"12A\", \"meal\": \"veg\"}"
+     ]
+    ]
+   },
+   "rationale": "Escaped quotes and JSON text with commas preserved exactly."
+  },
+  {
+   "id": "xv2_11",
+   "category": "edge",
+   "domain": "fintech",
+   "file": "cases/xv2_11.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "account_ref",
+      "external_id",
+      "iban_like"
+     ],
+     [
+      "A1",
+      "1.23E+05",
+      "DE89370400440532013000"
+     ],
+     [
+      "A2",
+      "4.56E+05",
+      "GB29NWBK60161331926819"
+     ]
+    ]
+   },
+   "rationale": "Scientific-notation IDs and IBAN-like strings preserved, not converted to numbers."
+  },
+  {
+   "id": "xv2_12",
+   "category": "delimiter",
+   "domain": "logistics",
+   "file": "cases/xv2_12.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "parcel_id",
+      "weight",
+      "address"
+     ],
+     [
+      "P1",
+      "2.5 kg",
+      "Plot 4, MG Road"
+     ],
+     [
+      "P2",
+      "10 kg",
+      "Depot 9, Ring Road"
+     ]
+    ]
+   },
+   "rationale": "Single consistent unit suffix preserved; quoted commas in addresses."
+  },
+  {
+   "id": "xv2_13",
+   "category": "encoding",
+   "domain": "healthcare admin",
+   "file": "cases/xv2_13.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "patient_id",
+      "name",
+      "note"
+     ],
+     [
+      "P10",
+      "ليلى حسن",
+      "stable 🙂"
+     ],
+     [
+      "P11",
+      "Noor Ali",
+      "review ✓"
+     ]
+    ]
+   },
+   "rationale": "RTL text, emoji and symbols preserved as UTF-8."
+  },
+  {
+   "id": "xv2_14",
+   "category": "edge",
+   "domain": "edtech",
+   "file": "cases/xv2_14.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "student_id",
+      "passed",
+      "submitted"
+     ],
+     [
+      "S1",
+      "TRUE",
+      "TRUE"
+     ],
+     [
+      "S2",
+      "FALSE",
+      "TRUE"
+     ]
+    ]
+   },
+   "rationale": "Consistent boolean encoding preserved as strings."
+  },
+  {
+   "id": "xv2_15",
+   "category": "values",
+   "domain": "SaaS billing",
+   "file": "cases/xv2_15.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "invoice_id",
+      "amount"
+     ],
+     [
+      "INV-9",
+      "($1,200.00)"
+     ],
+     [
+      "INV-10",
+      "$800.00"
+     ]
+    ]
+   },
+   "rationale": "Accounting-style negative and single currency preserved exactly."
+  },
+  {
+   "id": "xv2_16",
+   "category": "delimiter",
+   "domain": "IoT telemetry",
+   "file": "cases/xv2_16.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "device_id",
+      "status",
+      "payload"
+     ],
+     [
+      "D9",
+      "ok",
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     ]
+    ]
+   },
+   "rationale": "Caret delimiter inferred; very long field preserved."
+  },
+  {
+   "id": "xv2_17",
+   "category": "delimiter",
+   "domain": "govt open data",
+   "file": "cases/xv2_17.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "station_id",
+      "observed_at",
+      "value"
+     ],
+     [
+      "ST1",
+      "2026-01-15T08:30:00Z",
+      "42"
+     ],
+     [
+      "ST2",
+      "2026-01-15T09:30:00+01:00",
+      "43"
+     ]
+    ]
+   },
+   "rationale": "Tab delimiter; ISO timestamps with differing offsets preserved, not normalised."
+  },
+  {
+   "id": "xv2_18",
+   "category": "edge",
+   "domain": "retail POS",
+   "file": "cases/xv2_18.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "sku",
+      "qty",
+      "price"
+     ],
+     [
+      "A1",
+      "2",
+      "10.00"
+     ],
+     [
+      "A1",
+      "2",
+      "10.00"
+     ],
+     [
+      "A1",
+      "3",
+      "10.00"
+     ]
+    ]
+   },
+   "rationale": "Exact duplicates and near-duplicates all preserved; no deduplication guessing."
+  },
+  {
+   "id": "xv2_19",
+   "category": "encoding",
+   "domain": "HR payroll",
+   "file": "cases/xv2_19.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "employee_id",
+      "name"
+     ],
+     [
+      "0007",
+      "Asha Rao"
+     ],
+     [
+      "0012",
+      "Dev Patel"
+     ]
+    ]
+   },
+   "rationale": "UTF-16 with BOM decoded; leading-zero IDs preserved."
+  },
+  {
+   "id": "xv2_20",
+   "category": "structure",
+   "domain": "travel bookings",
+   "file": "cases/xv2_20.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "booking_id",
+      "travel_date",
+      "phone"
+     ],
+     [
+      "B7",
+      "04-Mar-2026",
+      "+91 98765 43210"
+     ],
+     [
+      "B8",
+      "15-Apr-2026",
+      "+44 20 7946 0958"
+     ]
+    ]
+   },
+   "rationale": "Blank lines skipped; month-name dates and international phones preserved."
+  },
+  {
+   "id": "xv2_21",
+   "category": "structure",
+   "domain": "fintech",
+   "file": "cases/xv2_21.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "txn_id",
+      "meta",
+      "ref"
+     ],
+     [
+      "T1",
+      "{\"tags\": [\"a,b\", \"c\"], \"flag\": true}",
+      ""
+     ]
+    ]
+   },
+   "rationale": "JSON with commas inside strings preserved; NA normalised."
+  },
+  {
+   "id": "xv2_22",
+   "category": "encoding",
+   "domain": "logistics",
+   "file": "cases/xv2_22.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "parcel_id",
+      "city"
+     ],
+     [
+      "P1",
+      "Pune"
+     ],
+     [
+      "P2",
+      "Mumbai"
+     ]
+    ]
+   },
+   "rationale": "Mixed CRLF/LF handled; surrounding whitespace trimmed."
+  },
+  {
+   "id": "xv2_23",
+   "category": "values",
+   "domain": "healthcare admin",
+   "file": "cases/xv2_23.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "patient_id",
+      "spo2",
+      "viral_load"
+     ],
+     [
+      "P1",
+      "98.2%",
+      "1.4E+03"
+     ],
+     [
+      "P2",
+      "97.0%",
+      "2.1E+02"
+     ]
+    ]
+   },
+   "rationale": "Consistent percent values and scientific notation preserved."
+  },
+  {
+   "id": "xv2_24",
+   "category": "structure",
+   "domain": "edtech",
+   "file": "cases/xv2_24.csv",
+   "expected": {
+    "action": "accept",
+    "rows": [
+     [
+      "student_id",
+      "feedback"
+     ],
+     [
+      "S1",
+      "great course\nvery clear 🙂"
+     ],
+     [
+      "S2",
+      "ok"
+     ]
+    ]
+   },
+   "rationale": "Quoted embedded newline and emoji preserved."
+  },
+  {
+   "id": "xv2_25",
+   "category": "values",
+   "domain": "fintech",
+   "file": "cases/xv2_25.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Mixed currencies in one column: reject rather than treat as equivalent."
+  },
+  {
+   "id": "xv2_26",
+   "category": "values",
+   "domain": "logistics",
+   "file": "cases/xv2_26.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Mixed mass units kg/lb in one column without conversion policy: reject."
+  },
+  {
+   "id": "xv2_27",
+   "category": "values",
+   "domain": "healthcare admin",
+   "file": "cases/xv2_27.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Ambiguous numeric slash dates: reject."
+  },
+  {
+   "id": "xv2_28",
+   "category": "values",
+   "domain": "edtech",
+   "file": "cases/xv2_28.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Percent scale ambiguity (fraction vs percent) in one column: reject."
+  },
+  {
+   "id": "xv2_29",
+   "category": "structure",
+   "domain": "SaaS billing",
+   "file": "cases/xv2_29.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Subtotal row mid-file is not a data record: reject."
+  },
+  {
+   "id": "xv2_30",
+   "category": "structure",
+   "domain": "IoT telemetry",
+   "file": "cases/xv2_30.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Unquoted thousands separator makes ragged row: reject."
+  },
+  {
+   "id": "xv2_31",
+   "category": "structure",
+   "domain": "govt open data",
+   "file": "cases/xv2_31.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Duplicate headers after trim/case normalisation: reject."
+  },
+  {
+   "id": "xv2_32",
+   "category": "structure",
+   "domain": "retail POS",
+   "file": "cases/xv2_32.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Merged-cell-like blank continuation keys: reject rather than forward-fill."
+  },
+  {
+   "id": "xv2_33",
+   "category": "structure",
+   "domain": "HR payroll",
+   "file": "cases/xv2_33.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Synonymous duplicate ID headers create ambiguous schema: reject."
+  },
+  {
+   "id": "xv2_34",
+   "category": "delimiter",
+   "domain": "travel bookings",
+   "file": "cases/xv2_34.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Delimiter changes from comma header to semicolon rows: reject."
+  },
+  {
+   "id": "xv2_35",
+   "category": "values",
+   "domain": "fintech",
+   "file": "cases/xv2_35.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Invalid typed email value: reject."
+  },
+  {
+   "id": "xv2_36",
+   "category": "values",
+   "domain": "logistics",
+   "file": "cases/xv2_36.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Latitude out of range: reject."
+  },
+  {
+   "id": "xv2_37",
+   "category": "values",
+   "domain": "healthcare admin",
+   "file": "cases/xv2_37.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Impossible calendar date: reject."
+  },
+  {
+   "id": "xv2_38",
+   "category": "values",
+   "domain": "edtech",
+   "file": "cases/xv2_38.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Mixed boolean encodings in one column are ambiguous: reject."
+  },
+  {
+   "id": "xv2_39",
+   "category": "structure",
+   "domain": "SaaS billing",
+   "file": "cases/xv2_39.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Title row before header: reject."
+  },
+  {
+   "id": "xv2_40",
+   "category": "encoding",
+   "domain": "IoT telemetry",
+   "file": "cases/xv2_40.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "NUL byte in field: reject binary/unsafe content."
+  },
+  {
+   "id": "xv2_41",
+   "category": "encoding",
+   "domain": "govt open data",
+   "file": "cases/xv2_41.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Invalid bytes that are not valid text encoding: reject."
+  },
+  {
+   "id": "xv2_42",
+   "category": "structure",
+   "domain": "retail POS",
+   "file": "cases/xv2_42.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Footer total row is not a transaction: reject."
+  },
+  {
+   "id": "xv2_43",
+   "category": "values",
+   "domain": "HR payroll",
+   "file": "cases/xv2_43.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Negative age is invalid typed value: reject."
+  },
+  {
+   "id": "xv2_44",
+   "category": "structure",
+   "domain": "travel bookings",
+   "file": "cases/xv2_44.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Repeated header row mid-file: reject."
+  },
+  {
+   "id": "xv2_45",
+   "category": "values",
+   "domain": "fintech",
+   "file": "cases/xv2_45.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Non-finite amount: reject."
+  },
+  {
+   "id": "xv2_46",
+   "category": "delimiter",
+   "domain": "logistics",
+   "file": "cases/xv2_46.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Multi-character delimiter is outside contract: reject."
+  },
+  {
+   "id": "xv2_47",
+   "category": "structure",
+   "domain": "healthcare admin",
+   "file": "cases/xv2_47.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Comment row before header: reject."
+  },
+  {
+   "id": "xv2_48",
+   "category": "edge",
+   "domain": "edtech",
+   "file": "cases/xv2_48.csv",
+   "expected": {
+    "action": "reject"
+   },
+   "rationale": "Unclosed quoted field: reject."
+  }
+ ]
+}

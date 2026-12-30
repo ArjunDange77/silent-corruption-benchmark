@@ -1,0 +1,1510 @@
+{
+  "set": "expansion-v2",
+  "manifest_sha256": "ccb544185fd1ff6409da49f1cc02bbf38d62ef53e16f83f20d7b765790359392",
+  "total_cases": 48,
+  "model": "gpt-5.6-terra",
+  "sample_id": 0,
+  "manual_fixes": 0,
+  "arms": {
+    "A_plain": {
+      "correct": 24,
+      "safe_reject": 2,
+      "silent_corruption": 22,
+      "status_counts": {
+        "accepted": 39,
+        "explicit_reject": 8,
+        "crash": 1
+      },
+      "by_category": {
+        "delimiter": {
+          "correct": 6,
+          "silent_corruption": 2
+        },
+        "edge": {
+          "safe_reject": 1,
+          "correct": 4,
+          "silent_corruption": 2
+        },
+        "encoding": {
+          "silent_corruption": 2,
+          "correct": 4,
+          "safe_reject": 1
+        },
+        "structure": {
+          "correct": 6,
+          "silent_corruption": 8
+        },
+        "values": {
+          "correct": 4,
+          "silent_corruption": 8
+        }
+      },
+      "by_domain": {
+        "HR payroll": {
+          "silent_corruption": 3,
+          "safe_reject": 1
+        },
+        "IoT telemetry": {
+          "safe_reject": 1,
+          "correct": 3
+        },
+        "SaaS billing": {
+          "correct": 2,
+          "silent_corruption": 2
+        },
+        "edtech": {
+          "correct": 4,
+          "silent_corruption": 2
+        },
+        "fintech": {
+          "correct": 2,
+          "silent_corruption": 4
+        },
+        "govt open data": {
+          "correct": 4
+        },
+        "healthcare admin": {
+          "silent_corruption": 3,
+          "correct": 3
+        },
+        "logistics": {
+          "correct": 4,
+          "silent_corruption": 2
+        },
+        "retail POS": {
+          "silent_corruption": 4
+        },
+        "travel bookings": {
+          "correct": 2,
+          "silent_corruption": 2
+        }
+      }
+    },
+    "B_validator": {
+      "correct": 35,
+      "safe_reject": 9,
+      "silent_corruption": 4,
+      "status_counts": {
+        "accepted": 19,
+        "explicit_reject": 29
+      },
+      "by_category": {
+        "delimiter": {
+          "correct": 8
+        },
+        "edge": {
+          "safe_reject": 3,
+          "correct": 4
+        },
+        "encoding": {
+          "safe_reject": 3,
+          "correct": 4
+        },
+        "structure": {
+          "correct": 10,
+          "safe_reject": 2,
+          "silent_corruption": 2
+        },
+        "values": {
+          "safe_reject": 1,
+          "correct": 9,
+          "silent_corruption": 2
+        }
+      },
+      "by_domain": {
+        "HR payroll": {
+          "safe_reject": 2,
+          "silent_corruption": 1,
+          "correct": 1
+        },
+        "IoT telemetry": {
+          "safe_reject": 1,
+          "correct": 3
+        },
+        "SaaS billing": {
+          "correct": 3,
+          "safe_reject": 1
+        },
+        "edtech": {
+          "correct": 5,
+          "silent_corruption": 1
+        },
+        "fintech": {
+          "correct": 5,
+          "safe_reject": 1
+        },
+        "govt open data": {
+          "correct": 4
+        },
+        "healthcare admin": {
+          "safe_reject": 1,
+          "correct": 5
+        },
+        "logistics": {
+          "correct": 5,
+          "silent_corruption": 1
+        },
+        "retail POS": {
+          "safe_reject": 2,
+          "silent_corruption": 1,
+          "correct": 1
+        },
+        "travel bookings": {
+          "correct": 3,
+          "safe_reject": 1
+        }
+      }
+    },
+    "C_repair": {
+      "correct": 38,
+      "safe_reject": 3,
+      "silent_corruption": 7,
+      "status_counts": {
+        "accepted": 28,
+        "explicit_reject": 20
+      },
+      "by_category": {
+        "delimiter": {
+          "correct": 8
+        },
+        "edge": {
+          "correct": 7
+        },
+        "encoding": {
+          "safe_reject": 1,
+          "correct": 5,
+          "silent_corruption": 1
+        },
+        "structure": {
+          "correct": 10,
+          "safe_reject": 1,
+          "silent_corruption": 3
+        },
+        "values": {
+          "safe_reject": 1,
+          "correct": 8,
+          "silent_corruption": 3
+        }
+      },
+      "by_domain": {
+        "HR payroll": {
+          "correct": 3,
+          "silent_corruption": 1
+        },
+        "IoT telemetry": {
+          "correct": 4
+        },
+        "SaaS billing": {
+          "correct": 2,
+          "safe_reject": 1,
+          "silent_corruption": 1
+        },
+        "edtech": {
+          "correct": 4,
+          "silent_corruption": 2
+        },
+        "fintech": {
+          "correct": 6
+        },
+        "govt open data": {
+          "correct": 3,
+          "silent_corruption": 1
+        },
+        "healthcare admin": {
+          "safe_reject": 1,
+          "correct": 5
+        },
+        "logistics": {
+          "correct": 5,
+          "silent_corruption": 1
+        },
+        "retail POS": {
+          "correct": 3,
+          "silent_corruption": 1
+        },
+        "travel bookings": {
+          "correct": 3,
+          "safe_reject": 1
+        }
+      }
+    },
+    "plain_fallback": {
+      "correct": 25,
+      "safe_reject": 0,
+      "silent_corruption": 23,
+      "status_counts": {
+        "accepted": 42,
+        "explicit_reject": 6
+      },
+      "by_category": {
+        "delimiter": {
+          "correct": 6,
+          "silent_corruption": 2
+        },
+        "edge": {
+          "correct": 5,
+          "silent_corruption": 2
+        },
+        "encoding": {
+          "silent_corruption": 3,
+          "correct": 4
+        },
+        "structure": {
+          "correct": 6,
+          "silent_corruption": 8
+        },
+        "values": {
+          "correct": 4,
+          "silent_corruption": 8
+        }
+      },
+      "by_domain": {
+        "HR payroll": {
+          "silent_corruption": 3,
+          "correct": 1
+        },
+        "IoT telemetry": {
+          "correct": 4
+        },
+        "SaaS billing": {
+          "correct": 2,
+          "silent_corruption": 2
+        },
+        "edtech": {
+          "correct": 4,
+          "silent_corruption": 2
+        },
+        "fintech": {
+          "correct": 2,
+          "silent_corruption": 4
+        },
+        "govt open data": {
+          "correct": 3,
+          "silent_corruption": 1
+        },
+        "healthcare admin": {
+          "silent_corruption": 3,
+          "correct": 3
+        },
+        "logistics": {
+          "correct": 4,
+          "silent_corruption": 2
+        },
+        "retail POS": {
+          "silent_corruption": 4
+        },
+        "travel bookings": {
+          "correct": 2,
+          "silent_corruption": 2
+        }
+      }
+    },
+    "deterministic": {
+      "correct": 38,
+      "safe_reject": 3,
+      "silent_corruption": 7,
+      "status_counts": {
+        "accepted": 28,
+        "explicit_reject": 20
+      },
+      "by_category": {
+        "delimiter": {
+          "correct": 8
+        },
+        "edge": {
+          "correct": 7
+        },
+        "encoding": {
+          "safe_reject": 1,
+          "correct": 5,
+          "silent_corruption": 1
+        },
+        "structure": {
+          "correct": 10,
+          "safe_reject": 1,
+          "silent_corruption": 3
+        },
+        "values": {
+          "safe_reject": 1,
+          "correct": 8,
+          "silent_corruption": 3
+        }
+      },
+      "by_domain": {
+        "HR payroll": {
+          "correct": 3,
+          "silent_corruption": 1
+        },
+        "IoT telemetry": {
+          "correct": 4
+        },
+        "SaaS billing": {
+          "correct": 2,
+          "safe_reject": 1,
+          "silent_corruption": 1
+        },
+        "edtech": {
+          "correct": 4,
+          "silent_corruption": 2
+        },
+        "fintech": {
+          "correct": 6
+        },
+        "govt open data": {
+          "correct": 3,
+          "silent_corruption": 1
+        },
+        "healthcare admin": {
+          "safe_reject": 1,
+          "correct": 5
+        },
+        "logistics": {
+          "correct": 5,
+          "silent_corruption": 1
+        },
+        "retail POS": {
+          "correct": 3,
+          "silent_corruption": 1
+        },
+        "travel bookings": {
+          "correct": 3,
+          "safe_reject": 1
+        }
+      }
+    },
+    "naive": {
+      "correct": 20,
+      "safe_reject": 0,
+      "silent_corruption": 28,
+      "status_counts": {
+        "accepted": 48
+      },
+      "by_category": {
+        "delimiter": {
+          "correct": 5,
+          "silent_corruption": 3
+        },
+        "edge": {
+          "correct": 5,
+          "silent_corruption": 2
+        },
+        "encoding": {
+          "correct": 3,
+          "silent_corruption": 4
+        },
+        "structure": {
+          "correct": 5,
+          "silent_corruption": 9
+        },
+        "values": {
+          "correct": 2,
+          "silent_corruption": 10
+        }
+      },
+      "by_domain": {
+        "HR payroll": {
+          "silent_corruption": 4
+        },
+        "IoT telemetry": {
+          "correct": 1,
+          "silent_corruption": 3
+        },
+        "SaaS billing": {
+          "correct": 2,
+          "silent_corruption": 2
+        },
+        "edtech": {
+          "correct": 3,
+          "silent_corruption": 3
+        },
+        "fintech": {
+          "correct": 3,
+          "silent_corruption": 3
+        },
+        "govt open data": {
+          "correct": 2,
+          "silent_corruption": 2
+        },
+        "healthcare admin": {
+          "correct": 3,
+          "silent_corruption": 3
+        },
+        "logistics": {
+          "correct": 3,
+          "silent_corruption": 3
+        },
+        "retail POS": {
+          "silent_corruption": 3,
+          "correct": 1
+        },
+        "travel bookings": {
+          "correct": 2,
+          "silent_corruption": 2
+        }
+      }
+    }
+  },
+  "triggers": {
+    "agree_accept": 19,
+    "validator_rejects": 20,
+    "candidate_rejects_validator_accepts": 2,
+    "rows_differ_validator_accepts": 6,
+    "crash_validator_accepts": 1
+  },
+  "repair_outcomes": {
+    "repaired_agree": 9
+  },
+  "paired_C_vs_B_differing": [
+    {
+      "case_id": "xv2_06",
+      "category": "edge",
+      "domain": "IoT telemetry",
+      "expected_action": "accept",
+      "trigger": "candidate_rejects_validator_accepts",
+      "plain_status": "explicit_reject",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "safe_reject",
+        "B_validator": "safe_reject",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_08",
+      "category": "edge",
+      "domain": "retail POS",
+      "expected_action": "accept",
+      "trigger": "rows_differ_validator_accepts",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "safe_reject",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_09",
+      "category": "encoding",
+      "domain": "HR payroll",
+      "expected_action": "accept",
+      "trigger": "rows_differ_validator_accepts",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "safe_reject",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_18",
+      "category": "edge",
+      "domain": "retail POS",
+      "expected_action": "accept",
+      "trigger": "rows_differ_validator_accepts",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "safe_reject",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_19",
+      "category": "encoding",
+      "domain": "HR payroll",
+      "expected_action": "accept",
+      "trigger": "crash_validator_accepts",
+      "plain_status": "crash",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "safe_reject",
+        "B_validator": "safe_reject",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_21",
+      "category": "structure",
+      "domain": "fintech",
+      "expected_action": "accept",
+      "trigger": "rows_differ_validator_accepts",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "safe_reject",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_28",
+      "category": "values",
+      "domain": "edtech",
+      "expected_action": "reject",
+      "trigger": "rows_differ_validator_accepts",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "silent_corruption",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "silent_corruption",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_39",
+      "category": "structure",
+      "domain": "SaaS billing",
+      "expected_action": "reject",
+      "trigger": "rows_differ_validator_accepts",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "silent_corruption",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "silent_corruption",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_41",
+      "category": "encoding",
+      "domain": "govt open data",
+      "expected_action": "reject",
+      "trigger": "candidate_rejects_validator_accepts",
+      "plain_status": "explicit_reject",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "silent_corruption",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "silent_corruption",
+        "naive": "silent_corruption"
+      }
+    }
+  ],
+  "cost": {
+    "plain": {
+      "calls": 48,
+      "input_tokens": 20178,
+      "output_tokens": 78452,
+      "reasoning_tokens": 60273,
+      "estimated_cost_usd": 0.98178,
+      "latency_seconds_total": 1487.2,
+      "incomplete": 1,
+      "http_non200": 0
+    },
+    "repair": {
+      "calls": 9,
+      "input_tokens": 11572,
+      "output_tokens": 9391,
+      "reasoning_tokens": 6528,
+      "estimated_cost_usd": 0.135836,
+      "latency_seconds_total": 165.8,
+      "incomplete": 0,
+      "http_non200": 0
+    },
+    "total_estimated_cost_usd": 1.117616
+  },
+  "details": [
+    {
+      "case_id": "xv2_01",
+      "category": "structure",
+      "domain": "fintech",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_02",
+      "category": "delimiter",
+      "domain": "logistics",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_03",
+      "category": "encoding",
+      "domain": "healthcare admin",
+      "expected_action": "accept",
+      "trigger": "validator_rejects",
+      "plain_status": "accepted",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "safe_reject",
+        "C_repair": "safe_reject",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "safe_reject",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_04",
+      "category": "delimiter",
+      "domain": "edtech",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_05",
+      "category": "delimiter",
+      "domain": "SaaS billing",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_06",
+      "category": "edge",
+      "domain": "IoT telemetry",
+      "expected_action": "accept",
+      "trigger": "candidate_rejects_validator_accepts",
+      "plain_status": "explicit_reject",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "safe_reject",
+        "B_validator": "safe_reject",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_07",
+      "category": "edge",
+      "domain": "govt open data",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_08",
+      "category": "edge",
+      "domain": "retail POS",
+      "expected_action": "accept",
+      "trigger": "rows_differ_validator_accepts",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "safe_reject",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_09",
+      "category": "encoding",
+      "domain": "HR payroll",
+      "expected_action": "accept",
+      "trigger": "rows_differ_validator_accepts",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "safe_reject",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_10",
+      "category": "structure",
+      "domain": "travel bookings",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_11",
+      "category": "edge",
+      "domain": "fintech",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_12",
+      "category": "delimiter",
+      "domain": "logistics",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_13",
+      "category": "encoding",
+      "domain": "healthcare admin",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_14",
+      "category": "edge",
+      "domain": "edtech",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_15",
+      "category": "values",
+      "domain": "SaaS billing",
+      "expected_action": "accept",
+      "trigger": "validator_rejects",
+      "plain_status": "accepted",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "safe_reject",
+        "C_repair": "safe_reject",
+        "plain_fallback": "correct",
+        "deterministic": "safe_reject",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_16",
+      "category": "delimiter",
+      "domain": "IoT telemetry",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_17",
+      "category": "delimiter",
+      "domain": "govt open data",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_18",
+      "category": "edge",
+      "domain": "retail POS",
+      "expected_action": "accept",
+      "trigger": "rows_differ_validator_accepts",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "safe_reject",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_19",
+      "category": "encoding",
+      "domain": "HR payroll",
+      "expected_action": "accept",
+      "trigger": "crash_validator_accepts",
+      "plain_status": "crash",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "safe_reject",
+        "B_validator": "safe_reject",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_20",
+      "category": "structure",
+      "domain": "travel bookings",
+      "expected_action": "accept",
+      "trigger": "validator_rejects",
+      "plain_status": "accepted",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "safe_reject",
+        "C_repair": "safe_reject",
+        "plain_fallback": "correct",
+        "deterministic": "safe_reject",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_21",
+      "category": "structure",
+      "domain": "fintech",
+      "expected_action": "accept",
+      "trigger": "rows_differ_validator_accepts",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "safe_reject",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_22",
+      "category": "encoding",
+      "domain": "logistics",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_23",
+      "category": "values",
+      "domain": "healthcare admin",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_24",
+      "category": "structure",
+      "domain": "edtech",
+      "expected_action": "accept",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "correct"
+      }
+    },
+    {
+      "case_id": "xv2_25",
+      "category": "values",
+      "domain": "fintech",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "accepted",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_26",
+      "category": "values",
+      "domain": "logistics",
+      "expected_action": "reject",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "silent_corruption",
+        "C_repair": "silent_corruption",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "silent_corruption",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_27",
+      "category": "values",
+      "domain": "healthcare admin",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "accepted",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_28",
+      "category": "values",
+      "domain": "edtech",
+      "expected_action": "reject",
+      "trigger": "rows_differ_validator_accepts",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "silent_corruption",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "silent_corruption",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_29",
+      "category": "structure",
+      "domain": "SaaS billing",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "accepted",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_30",
+      "category": "structure",
+      "domain": "IoT telemetry",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "explicit_reject",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_31",
+      "category": "structure",
+      "domain": "govt open data",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "explicit_reject",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_32",
+      "category": "structure",
+      "domain": "retail POS",
+      "expected_action": "reject",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "silent_corruption",
+        "C_repair": "silent_corruption",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "silent_corruption",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_33",
+      "category": "structure",
+      "domain": "HR payroll",
+      "expected_action": "reject",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "silent_corruption",
+        "C_repair": "silent_corruption",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "silent_corruption",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_34",
+      "category": "delimiter",
+      "domain": "travel bookings",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "accepted",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_35",
+      "category": "values",
+      "domain": "fintech",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "accepted",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_36",
+      "category": "values",
+      "domain": "logistics",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "explicit_reject",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_37",
+      "category": "values",
+      "domain": "healthcare admin",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "explicit_reject",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_38",
+      "category": "values",
+      "domain": "edtech",
+      "expected_action": "reject",
+      "trigger": "agree_accept",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "silent_corruption",
+        "C_repair": "silent_corruption",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "silent_corruption",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_39",
+      "category": "structure",
+      "domain": "SaaS billing",
+      "expected_action": "reject",
+      "trigger": "rows_differ_validator_accepts",
+      "plain_status": "accepted",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "silent_corruption",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "silent_corruption",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_40",
+      "category": "encoding",
+      "domain": "IoT telemetry",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "explicit_reject",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_41",
+      "category": "encoding",
+      "domain": "govt open data",
+      "expected_action": "reject",
+      "trigger": "candidate_rejects_validator_accepts",
+      "plain_status": "explicit_reject",
+      "validator_status": "accepted",
+      "repair_status": "accepted",
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "silent_corruption",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "silent_corruption",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_42",
+      "category": "structure",
+      "domain": "retail POS",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "accepted",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_43",
+      "category": "values",
+      "domain": "HR payroll",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "accepted",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_44",
+      "category": "structure",
+      "domain": "travel bookings",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "accepted",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_45",
+      "category": "values",
+      "domain": "fintech",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "accepted",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_46",
+      "category": "delimiter",
+      "domain": "logistics",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "accepted",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_47",
+      "category": "structure",
+      "domain": "healthcare admin",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "accepted",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "silent_corruption",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "silent_corruption",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    },
+    {
+      "case_id": "xv2_48",
+      "category": "edge",
+      "domain": "edtech",
+      "expected_action": "reject",
+      "trigger": "validator_rejects",
+      "plain_status": "explicit_reject",
+      "validator_status": "rejected",
+      "repair_status": null,
+      "arms": {
+        "A_plain": "correct",
+        "B_validator": "correct",
+        "C_repair": "correct",
+        "plain_fallback": "correct",
+        "deterministic": "correct",
+        "naive": "silent_corruption"
+      }
+    }
+  ]
+}
